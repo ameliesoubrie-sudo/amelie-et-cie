@@ -150,6 +150,7 @@
 .vg .drive{font-size:14px;color:var(--muted)}
 .vg .lieu .hot{background:var(--paper)}
 .vg .hot{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.vg .sleep img.same{width:100%;height:auto;border-radius:10px;display:block}
 .vg .vhotel > img,.vg .lieu > img{width:100%;height:auto;border-radius:10px;display:block}
 .vg .hot b{font-weight:600}
 .vg .hot img{width:100%;height:auto;border-radius:10px;box-shadow:0 4px 14px -8px rgba(43,37,48,.35);display:block}
@@ -303,6 +304,7 @@
 .vg .gmap iframe{height:340px;border-radius:2px}
 .vg .gmap figcaption{font-family:var(--main)!important;font-size:22px!important;color:var(--ink);padding:8px 4px 2px}
 @media (max-width:600px){.vg .gmap iframe{height:300px}}
+.vg .sleep img.same{border:8px solid #fff;border-bottom-width:24px;border-radius:2px;box-shadow:0 8px 18px rgba(74,59,55,.2);transform:rotate(.8deg);width:100%}
 
 </style>
 </head>
@@ -616,7 +618,7 @@
     });
     if (o.note) h += '<p class="vnote">' + o.note + '</p>';
     if (o.sleep) {
-      h += '<div class="sleep"><div class="sleep-top"><strong>' + o.sleep[0] + '</strong><span class="pill todo">' + (o.sleep[2] || 'À réserver') + '</span></div><div class="go">'
+      h += '<div class="sleep"><div class="sleep-top"><strong>' + o.sleep[0] + '</strong><span class="pill todo">' + (o.sleep[2] || 'À réserver') + '</span></div>' + (o.sleep[6] ? '<img class="same" src="' + o.sleep[6] + '" alt="Photo de l hôtel">' : '') + '<div class="go">'
         + '<a class="vbtn main" href="' + w(o.sleep[1]) + '">Waze</a><a class="vbtn" href="' + g(o.sleep[1]) + '">Google Maps</a></div>';
       if (o.sleep[3]) {
         h += '<span class="hot-label">' + (o.sleep[2] === 'À réserver' ? 'Hôtels proposés' : 'Hôtel choisi') + '</span>';
@@ -669,13 +671,13 @@
       ['Matin', [['Old Town','Old Town Key West',1],['Maison de Hemingway','Ernest Hemingway Home and Museum'],['Southernmost Point']]],
       ['Après-midi', [['Plage de Fort Zachary Taylor','Fort Zachary Taylor Historic State Park'],['Piscine de l\'hôtel','Key West']]],
       ['Soir', [['Coucher de soleil à Mallory Square','Mallory Square',1]]]],
-      sleep:['Nuit à Key West (2 sur 3) : on dort au même hôtel, Santa Maria Suites Resort','1401 Simonton Street, Key West, FL 33040','Même hôtel']},
+      sleep:['Nuit à Key West (2 sur 3) : on dort au même hôtel, Santa Maria Suites Resort','1401 Simonton Street, Key West, FL 33040','Même hôtel',null,null,null,'img/santamaria.jpg']},
     {d:'Jeudi 22 juillet', t:'Journée tranquille à Key West', city:'Key West, Florida', drive:'Aucune route : la voiture reste au parking.', slots:[
       ['Matin', [['Sortie snorkeling en bateau sur le récif','Key West snorkeling tours']]],
       ['Après-midi', [['Piscine de l\'hôtel et plage','Higgs Beach Key West'],['Balade à vélo dans Old Town','Old Town Key West bike rental']]],
       ['Soir', [['Duval Street','Duval Street Key West'],['Dernier coucher de soleil','Mallory Square']]]],
       note:"Troisième nuit au même hôtel : pas de valise à refaire avant la grande étape du lendemain.",
-      sleep:['Nuit à Key West (3 sur 3) : on dort au même hôtel, Santa Maria Suites Resort','1401 Simonton Street, Key West, FL 33040','Même hôtel']},
+      sleep:['Nuit à Key West (3 sur 3) : on dort au même hôtel, Santa Maria Suites Resort','1401 Simonton Street, Key West, FL 33040','Même hôtel',null,null,null,'img/santamaria.jpg']},
     {d:'Vendredi 23 juillet', t:'La grande journée de route vers Naples', city:FL, drive:'Key West - Naples : environ 370 km, 5 h 30 à 6 h de route.', tt:[
       ['8:30','Départ de Key West'],['9:30','Seven Mile Bridge, une dernière fois'],['11:00','Pause à Islamorada'],['12:30','Déjeuner vers Key Largo'],
       ['14:00','Tamiami Trail : la route traverse les marais, sans visite'],['16:30','Arrivée à Naples, installation'],['18:30','Fifth Avenue South'],['20:15','Coucher de soleil sur le golfe']],
@@ -693,7 +695,7 @@
       ['8:15','Départ de Cocoa Beach'],['9:00','Kennedy Space Center : bus vers le centre Apollo et la fusée Saturn V'],['13:00','Déjeuner sur place, puis navette Atlantis et jardin des fusées'],
       ['16:30','Retour à Cocoa Beach, plage'],['19:00','Dîner et tour au Ron Jon Surf Shop']],
       slots:[['Les lieux', [['Kennedy Space Center','Kennedy Space Center Visitor Complex',1],['Plage de Cocoa Beach','Cocoa Beach Pier'],['Ron Jon Surf Shop','Ron Jon Surf Shop Cocoa Beach']]]],
-      note:"Regarder le calendrier des lancements avant de partir : avec de la chance, un décollage de fusée se voit depuis la plage.", sleep:['Nuit à Cocoa Beach (2 sur 2) : on dort au même hôtel, Beachside Hotel & Suites','3901 North Atlantic Avenue, Cocoa Beach, FL 32931','Même hôtel']},
+      note:"Regarder le calendrier des lancements avant de partir : avec de la chance, un décollage de fusée se voit depuis la plage.", sleep:['Nuit à Cocoa Beach (2 sur 2) : on dort au même hôtel, Beachside Hotel & Suites','3901 North Atlantic Avenue, Cocoa Beach, FL 32931','Même hôtel',null,null,null,'img/cocoa.jpg']},
     {d:'Lundi 26 juillet', t:'Palm Beach, puis Miami Beach', city:FL, drive:'Cocoa Beach - Palm Beach - Miami Beach : environ 330 km, 3 h 30 de route au total.', tt:[
       ['9:00','Départ de Cocoa Beach'],['11:30','Palm Beach : Worth Avenue, ses ruelles et la plage'],['13:00','Déjeuner à Palm Beach'],
       ['15:00','Fort Lauderdale : Las Olas Boulevard et les canaux'],['17:30','Arrivée à Miami Beach'],['20:00','Ocean Drive et ses néons Art déco, de nuit']],
