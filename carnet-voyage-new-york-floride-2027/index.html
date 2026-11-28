@@ -128,12 +128,10 @@
 .vg .slot b{font-size:13px;font-weight:700;color:var(--muted)}
 .vg .places{display:flex;flex-wrap:wrap;gap:6px}
 .vg .parcours{font-size:14.5px;color:var(--ink);background:var(--paper);border-radius:8px;padding:10px 12px;line-height:1.5}
-.vg .photos .pic-card:has(figure.wide){grid-column:1/-1}
-.vg .photos figure.wide img.pic{height:auto!important;aspect-ratio:3/2!important}
 .vg .pic-card{text-decoration:none;color:inherit;display:block}
 .vg .photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px}
 .vg .photos figure{margin:0;background:#fff;padding:6px 6px 8px;border-radius:3px;box-shadow:0 6px 16px -8px rgba(43,37,48,.4)}
-.vg .photos img{width:100%;height:190px;object-fit:cover;display:block;border-radius:2px}
+.vg .photos img{width:100%;height:170px;object-fit:cover;display:block;border-radius:2px}
 .vg .photos figcaption{font-size:13px;font-weight:600;padding-top:6px;text-align:center}
 .vg .places .pl{display:inline-flex;gap:4px}
 .vg .places a.ph{font-size:12px;padding:5px 9px;color:var(--rose-deep);background:var(--bg)}
@@ -335,13 +333,10 @@
 .vg .photos figure:nth-child(even){transform:rotate(1.4deg)}
 .vg .photos figure:nth-child(3n){transform:rotate(-.6deg)}
 .vg .photos figcaption{font-family:var(--main)!important;font-size:21px!important;font-weight:700;line-height:1.1;padding-top:8px;color:var(--ink)}
-.vg .photos img{height:190px}
-.vg .photos img.pic{height:190px!important;object-fit:cover!important;aspect-ratio:auto!important;width:100%}
+.vg .photos img{height:170px}
+.vg .photos img.pic{height:170px!important;object-fit:cover!important;aspect-ratio:auto!important;width:100%}
 .vg .parcours{background:var(--paper);border-radius:3px;padding:12px 14px;font-size:15.5px;line-height:1.55;box-shadow:0 4px 10px rgba(74,59,55,.08)}
 .vg .pic-card{display:block;text-decoration:none}
-.vg .photos .pic-card:has(figure.wide){grid-column:1/-1}
-.vg .photos figure.wide{grid-column:auto}
-.vg .photos figure.wide img.pic{height:auto!important;aspect-ratio:3/2!important}
 
 </style>
 </head>
@@ -797,7 +792,7 @@
       sl[1].forEach(function(p){
         var lab = p[0], q = (p[1] || p[0]) + ', ' + o.city;
         if (typeof PH !== 'undefined' && PH[lab]) {
-          pics += '<a class="pic-card" href="' + g(q) + '" aria-label="' + lab + ', ouvrir dans Google Maps"><figure><img class="pic" loading="lazy" onload="if(this.naturalWidth>this.naturalHeight*1.15)this.closest(\'figure\').classList.add(\'wide\')" src="' + PH[lab] + '" alt="' + lab + '"><figcaption>' + lab + '</figcaption></figure></a>';
+          pics += '<a class="pic-card" href="' + g(q) + '" aria-label="' + lab + ', ouvrir dans Google Maps"><figure><img class="pic" loading="lazy" src="' + PH[lab] + '" alt="' + lab + '"><figcaption>' + lab + '</figcaption></figure></a>';
         } else {
           chips += '<span class="pl"><a' + (p[2] ? ' class="star"' : '') + ' href="' + g(q) + '">' + lab + '</a><a class="ph" title="Voir des photos" aria-label="Photos : ' + lab + '" href="https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(q) + '">&#128247;</a></span>';
         }
