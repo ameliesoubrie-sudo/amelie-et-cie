@@ -127,6 +127,10 @@
 .vg .slot{display:flex;flex-direction:column;gap:6px}
 .vg .slot b{font-size:13px;font-weight:700;color:var(--muted)}
 .vg .places{display:flex;flex-wrap:wrap;gap:6px}
+.vg .photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px}
+.vg .photos figure{margin:0;background:#fff;padding:6px 6px 8px;border-radius:3px;box-shadow:0 6px 16px -8px rgba(43,37,48,.4)}
+.vg .photos img{width:100%;height:190px;object-fit:cover;display:block;border-radius:2px}
+.vg .photos figcaption{font-size:13px;font-weight:600;padding-top:6px;text-align:center}
 .vg .places .pl{display:inline-flex;gap:4px}
 .vg .places a.ph{font-size:12px;padding:5px 9px;color:var(--rose-deep);background:var(--bg)}
 .vg .places a{text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px}
@@ -319,8 +323,16 @@
 .vg .p-nums b{font-weight:700}
 .vg .lieu>img.car{width:auto;max-width:230px;border-width:8px 8px 22px;align-self:flex-start}
 .vg .places .pl{display:inline-flex;gap:5px;align-items:center}
-.vg .places a.ph{font-family:var(--main);font-size:19px;font-weight:700;padding:2px 10px;background:var(--rose);color:var(--ink);transform:rotate(1.5deg)}
-.vg .places a.ph::before{content:"\1F4F7  "}
+.vg .places a.ph{font-size:15px;padding:4px 9px;background:var(--rose);color:var(--ink);transform:rotate(1.5deg)}
+.vg .places a.ph{white-space:nowrap}
+.vg .photos{gap:20px 16px;padding:6px 2px}
+.vg .photos figure{padding:8px 8px 10px;border-radius:2px;box-shadow:0 10px 22px rgba(74,59,55,.2)}
+.vg .photos figure:nth-child(odd){transform:rotate(-1.6deg)}
+.vg .photos figure:nth-child(even){transform:rotate(1.4deg)}
+.vg .photos figure:nth-child(3n){transform:rotate(-.6deg)}
+.vg .photos figcaption{font-family:var(--main)!important;font-size:21px!important;font-weight:700;line-height:1.1;padding-top:8px;color:var(--ink)}
+.vg .photos img{height:190px}
+.vg .photos img.pic{height:190px!important;object-fit:cover!important;aspect-ratio:auto!important;width:100%}
 
 </style>
 </head>
@@ -771,9 +783,10 @@
     if (o.tt) { h += '<div class="tt">'; o.tt.forEach(function(r){ h += '<div><span>' + r[0] + '</span><span>' + r[1] + '</span></div>'; }); h += '</div>'; }
     (o.slots || []).forEach(function(sl){
       h += '<div class="slot"><b>' + sl[0] + '</b><div class="places">';
-      sl[1].forEach(function(p){ var lab = p[0], q = (p[1] || p[0]) + ', ' + o.city; h += '<span class="pl"><a' + (p[2] ? ' class="star"' : '') + ' href="' + g(q) + '">' + lab + '</a><a class="ph" title="Voir des photos" aria-label="Photos : ' + lab + '" href="https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(q) + '">Photos</a></span>'; });
+      sl[1].forEach(function(p){ var lab = p[0], q = (p[1] || p[0]) + ', ' + o.city; h += '<span class="pl"><a' + (p[2] ? ' class="star"' : '') + ' href="' + g(q) + '">' + lab + '</a><a class="ph" title="Voir des photos" aria-label="Photos : ' + lab + '" href="https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(q) + '">&#128247;</a></span>'; });
       h += '</div></div>';
     });
+    if (o.photos) { h += '<div class="photos">'; o.photos.forEach(function(f){ h += '<figure><img class="pic" loading="lazy" src="' + f[0] + '" alt="' + f[1] + '"><figcaption>' + f[1] + '</figcaption></figure>'; }); h += '</div>'; }
     if (o.note) h += '<p class="vnote">' + o.note + '</p>';
     if (o.sleep) {
       h += '<div class="sleep"><div class="sleep-top"><strong>' + o.sleep[0] + '</strong><span class="pill todo">' + (o.sleep[2] || 'À réserver') + '</span></div>' + (o.sleep[6] ? '<img class="same" src="' + o.sleep[6] + '" alt="Photo de l hôtel">' : '') + '<div class="go">'
@@ -793,7 +806,7 @@
   }
   var NY = 'New York, NY';
   var ny = [
-    {d:'Jeudi 15 juillet', t:'Le New York des films', city:NY, slots:[
+    {d:'Jeudi 15 juillet', t:'Le New York des films', city:NY, photos:[['img/grandcentral.jpg','Grand Central Terminal'],['img/chrysler.jpg','Chrysler Building'],['img/bibli.jpg','Bibliothèque publique'],['img/bryant.jpg','Bryant Park'],['img/empire.jpg','Empire State Building']], slots:[
       ['Matin', [['Grand Central Terminal',0,1],['Chrysler Building'],['Bibliothèque publique','New York Public Library Main Branch'],['Bryant Park'],['Empire State Building']]],
       ['Après-midi', [['Cinquième Avenue','Fifth Avenue'],['Cathédrale Saint-Patrick',"St. Patrick's Cathedral"],['Rockefeller Center']]],
       ['Soir', [['Top of the Rock',0,1],['Times Square']]]],
