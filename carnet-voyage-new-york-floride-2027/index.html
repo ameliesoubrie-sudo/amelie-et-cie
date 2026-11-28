@@ -305,6 +305,15 @@
 .vg .gmap figcaption{font-family:var(--main)!important;font-size:22px!important;color:var(--ink);padding:8px 4px 2px}
 @media (max-width:600px){.vg .gmap iframe{height:300px}}
 .vg .sleep img.same{border:8px solid #fff;border-bottom-width:24px;border-radius:2px;box-shadow:0 8px 18px rgba(74,59,55,.2);transform:rotate(.8deg);width:100%}
+.vg .alert{border:0;border-radius:3px;background:var(--washi-jaune);box-shadow:0 8px 18px rgba(74,59,55,.14);transform:rotate(-.5deg);padding:18px 20px}
+.vg .check{border-bottom:1px dashed var(--rose)}
+.vg .check input{border:2px solid var(--rose-deep);border-radius:4px;background:#fff}
+.vg .check input:checked{background:var(--rose-deep);border-color:var(--rose-deep)}
+.vg .checks h3{font-size:30px}
+.vg .total b{font-family:var(--main);font-weight:700;font-size:58px;color:var(--rose-deep)}
+.vg .poste.sum{background:var(--rose-deep);color:#fff}
+.vg .poste.sum .p-nums small{color:#f3d8d0}
+.vg .p-nums b{font-weight:700}
 
 </style>
 </head>
@@ -343,14 +352,21 @@
     <a href="#newyork">New York</a>
     <a href="#floride">Floride</a>
     <a href="#nuits">Les nuits</a>
+    <a href="#afaire">À réserver</a>
+    <a href="#budget">Budget</a>
   </nav>
 </header>
+
+<div class="alert">
+  <strong>En cours : mon prénom sur le billet</strong>
+  <p>Mon billet est émis au nom de « SOUBRIE SOUBRIE ». À faire corriger par French bee au 02 57 84 00 60, en demandant une correction d'erreur de saisie (100 € de frais possibles).</p>
+</div>
 
 <section id="aller">
   <p class="step">Mercredi 14 juillet</p>
   <h2>Le vol aller</h2>
   <article class="ticket">
-    <div class="t-top"><span class="day">French bee BF720</span><span class="pill ok">Réservé</span></div>
+    <div class="t-top"><span class="day">French bee BF720 - dossier G9HZHX</span><span class="pill ok">Réservé</span></div>
     <div class="t-main">
       <div class="pt"><span class="code">ORY</span><span class="time num">18:50</span><span class="place">Paris Orly, terminal 4</span></div>
       <div class="mid"><span class="num">8 h 10</span><i></i><span>direct</span></div>
@@ -389,7 +405,13 @@
     <div class="aisle" aria-hidden="true"></div>
     <div class="seat"><b>14D</b><span>Victoire</span></div>
   </div>
-  </section>
+  <div class="list">
+    <div class="row"><span>Amélie (billet au nom Soubrie Soubrie)</span><span class="num">396 2403759228</span></div>
+    <div class="row"><span>Victor Soubrie</span><span class="num">396 2403759230</span></div>
+    <div class="row"><span>Valentin Soubrie</span><span class="num">396 2403759229</span></div>
+    <div class="row"><span>Victoire Michaud</span><span class="num">396 2403759227</span></div>
+  </div>
+</section>
 
 <section id="bagages">
   <h2>Les bagages autorisés</h2>
@@ -441,6 +463,7 @@
       <div class="row"><span>Prix</span><span class="num">264 € taxes et frais compris</span></div>
       <div class="row"><span>Conditions du tarif vu</span><span>Non remboursable, à payer avant l'arrivée</span></div>
       <div class="row"><span>Depuis le terminal B</span><span>Navette gratuite 24 h sur 24 : traverser après la file des taxis, panneau n° 5 « Marriott »</span></div>
+      <div class="row"><span>Numéro de confirmation</span><span>À ajouter après la réservation</span></div>
     </div>
     <p class="vnote">Jeudi 15 au matin : petit-déjeuner, puis trajet vers Manhattan et dépôt des valises au Residence Inn avant de commencer les visites.</p>
   </div>
@@ -478,6 +501,7 @@
       <div class="row"><span>Prix</span><span class="num">1 323 € taxes et frais compris, soit 330,75 € la nuit</span></div>
       <div class="row"><span>Conditions du tarif vu</span><span>Non remboursable, à payer avant l'arrivée, réduction Genius 10 % déduite</span></div>
       <div class="row"><span>Réservé via</span><span>Booking.com, 4 étoiles, noté 8,2</span></div>
+      <div class="row"><span>Numéro de confirmation</span><span>À ajouter après la réservation</span></div>
       <div class="row"><span>Heures d'arrivée et de départ</span><span>À ajouter après la réservation</span></div>
     </div>
   </div>
@@ -540,7 +564,7 @@
 
   <p class="step">Mardi 27 juillet, 23:05</p>
   <article class="ticket">
-    <div class="t-top"><span class="day">French bee BF743</span><span class="pill ok">Réservé</span></div>
+    <div class="t-top"><span class="day">French bee BF743 - dossier G9HZHX</span><span class="pill ok">Réservé</span></div>
     <div class="t-main">
       <div class="pt"><span class="code">MIA</span><span class="time num">23:05</span><span class="place">Miami International, mardi 27</span></div>
       <div class="mid"><span class="num">8 h 55</span><i></i><span>direct</span></div>
@@ -577,7 +601,117 @@
   <p class="vnote">Les hôtels entre parenthèses sont des propositions, prix et disponibilités à vérifier. Juillet est en pleine saison des ouragans en Floride : choisir des hôtels annulables. Vérifier aussi le prix du parking à Key West et à Miami Beach.</p>
 </section>
 
-<footer class="v-pied"><span>Billets et bagages à gérer sur <a href="https://www.frenchbee.com">frenchbee.com</a>, rubrique « Gérer ma réservation ».</span></footer>
+<section id="afaire">
+  <h2>Ce qu'il reste à réserver</h2>
+  <p class="progress" id="progress">0 sur 21 cochés</p>
+  <div class="checks" id="checks">
+    <h3>Formalités</h3>
+    <label class="check"><input type="checkbox" id="c-nom"><div><strong>Faire corriger mon prénom sur le billet</strong><small>French bee, 02 57 84 00 60, référence G9HZHX, billet 396 2403759228</small></div></label>
+    <label class="check"><input type="checkbox" id="c-passeports"><div><strong>Vérifier les 4 passeports</strong><small>Valides jusqu'au retour, le 28 juillet 2027</small></div></label>
+    <label class="check"><input type="checkbox" id="c-esta"><div><strong>Demander un ESTA pour chacun</strong><small>Uniquement sur le site officiel esta.cbp.dhs.gov, pas à la dernière minute</small></div></label>
+    <label class="check"><input type="checkbox" id="c-assurance"><div><strong>Vérifier l'assurance voyage et santé</strong><small>Couverture des frais médicaux aux États-Unis pour les 4</small></div></label>
+    <h3>Transports</h3>
+    <label class="check"><input type="checkbox" id="c-interieur"><div><strong>Vol New York - Miami du 19 juillet</strong><small>Direct, 4 places, décollage entre 7 h 30 et 9 h, LaGuardia de préférence</small></div></label>
+    <label class="check"><input type="checkbox" id="c-voiture"><div><strong>Voiture à l'aéroport de Miami</strong><small>SUV, du 19 juillet 12 h 30 au 27 juillet 19 h, péages inclus</small></div></label>
+    <label class="check"><input type="checkbox" id="c-soute"><div><strong>Bagages en soute French bee, si besoin</strong><small>Rien n'est inclus, 23 kg maximum par valise</small></div></label>
+    <label class="check"><input type="checkbox" id="c-transfert"><div><strong>Trajet Newark - Manhattan, jeudi 15 au matin</strong><small>Train jusqu'à Penn Station, ou taxi à quatre avec les valises</small></div></label>
+    <h3>Hôtels</h3>
+    <label class="check"><input type="checkbox" id="c-nuit14"><div><strong>Newark, Marriott de l'aéroport, nuit du 14 au 15 juillet</strong><small>Chambre à 2 lits doubles avec petit-déjeuner, 264 € sur Booking</small></div></label>
+    <label class="check"><input type="checkbox" id="c-ny"><div><strong>New York, Residence Inn, du 15 au 19 juillet</strong><small>Prévu le 28 novembre sur Booking, 1 323 €</small></div></label>
+    <label class="check"><input type="checkbox" id="c-h-islamorada"><div><strong>Islamorada, La Siesta Resort & Villas, 1 nuit</strong><small>Du 19 au 20 juillet, suite studio à 390 €, annulable jusqu'au 5 juillet</small></div></label>
+    <label class="check"><input type="checkbox" id="c-h-keywest"><div><strong>Key West, Santa Maria Suites Resort, 3 nuits</strong><small>Du 20 au 23 juillet, villa 2 chambres à 1 396 €, annulable jusqu'au 6 juillet</small></div></label>
+    <label class="check"><input type="checkbox" id="c-h-naples"><div><strong>Naples, Hyatt House 5th Avenue, 1 nuit</strong><small>Du 23 au 24 juillet, suite à 197 € avec petit-déjeuner</small></div></label>
+    <label class="check"><input type="checkbox" id="c-h-cocoa"><div><strong>Cocoa Beach, Beachside Hotel &amp; Suites, 2 nuits</strong><small>Du 24 au 26 juillet, suite 2 lits Queen à 507 €, annulable jusqu'au 23 juillet 2027</small></div></label>
+    <label class="check"><input type="checkbox" id="c-mia"><div><strong>Miami Beach, Cardozo Hotel, 1 nuit</strong><small>Du 26 au 27 juillet, 213 € annulable ou 181 € non remboursable, demander le dépôt des valises le 27</small></div></label>
+    <h3>Billets à prendre à l'avance</h3>
+    <label class="check"><input type="checkbox" id="c-b-statue"><div><strong>Statue de la Liberté et Ellis Island</strong><small>Vendredi 16 au matin. Vendeur officiel : Statue City Cruises. Piédestal et couronne : places limitées, plusieurs mois avant</small></div></label>
+    <label class="check"><input type="checkbox" id="c-b-rock"><div><strong>Top of the Rock</strong><small>Jeudi 15, créneau une heure avant le coucher du soleil</small></div></label>
+    <label class="check"><input type="checkbox" id="c-b-broadway"><div><strong>Comédie musicale à Broadway</strong><small>Samedi 17 au soir, spectacle à choisir avec les ados</small></div></label>
+    <label class="check"><input type="checkbox" id="c-b-911"><div><strong>Musée du 11 septembre, en option</strong><small>Vendredi 16 après-midi. Le mémorial extérieur est en accès libre</small></div></label>
+    <label class="check"><input type="checkbox" id="c-b-snork"><div><strong>Sortie snorkeling à Key West</strong><small>Jeudi 22 juillet au matin</small></div></label>
+    <label class="check"><input type="checkbox" id="c-b-ksc"><div><strong>Kennedy Space Center</strong><small>Dimanche 25, billets à la journée pour 4</small></div></label>
+  </div>
+</section>
+
+<section id="budget">
+  <h2>Budget</h2>
+  <p class="lead">Chaque dépense est partagée en 4. Ma part couvre 3 personnes (moi et mes deux fils), les parents de Victoire règlent la sienne.</p>
+  <div class="postes">
+    <div class="poste">
+      <div class="p-head"><strong>Vols French bee, sièges compris</strong><span class="pill ok">Payé</span></div>
+      <div class="p-nums num"><div><small>Total</small><b>3 165,60 €</b></div><div><small>Ma part</small><b>2 374,20 €</b></div><div><small>Victoire</small><b>791,40 €</b></div></div>
+    </div>
+    <div class="poste">
+      <div class="p-head"><strong>Newark, Marriott de l'aéroport, 1 nuit</strong><span class="pill todo">À réserver</span></div>
+      <div class="p-nums num"><div><small>Total</small><b>264,00 €</b></div><div><small>Ma part</small><b>198,00 €</b></div><div><small>Victoire</small><b>66,00 €</b></div></div>
+    </div>
+    <div class="poste">
+      <div class="p-head"><strong>New York, Residence Inn, 4 nuits</strong><span class="pill todo">À réserver</span></div>
+      <div class="p-nums num"><div><small>Total</small><b>1 323,00 €</b></div><div><small>Ma part</small><b>992,25 €</b></div><div><small>Victoire</small><b>330,75 €</b></div></div>
+    </div>
+    <div class="poste">
+      <div class="p-head"><strong>Islamorada, La Siesta Resort, 1 nuit</strong><span class="pill todo">À réserver</span></div>
+      <div class="p-nums num"><div><small>Total</small><b>390,00 €</b></div><div><small>Ma part</small><b>292,50 €</b></div><div><small>Victoire</small><b>97,50 €</b></div></div>
+    </div>
+    <div class="poste">
+      <div class="p-head"><strong>Key West, Santa Maria Suites, 3 nuits</strong><span class="pill todo">À réserver</span></div>
+      <div class="p-nums num"><div><small>Total</small><b>1 396,00 €</b></div><div><small>Ma part</small><b>1 047,00 €</b></div><div><small>Victoire</small><b>349,00 €</b></div></div>
+    </div>
+    <div class="poste">
+      <div class="p-head"><strong>Naples, Hyatt House, 1 nuit</strong><span class="pill todo">À réserver</span></div>
+      <div class="p-nums num"><div><small>Total</small><b>197,00 €</b></div><div><small>Ma part</small><b>147,75 €</b></div><div><small>Victoire</small><b>49,25 €</b></div></div>
+    </div>
+    <div class="poste">
+      <div class="p-head"><strong>Cocoa Beach, Beachside Hotel &amp; Suites, 2 nuits</strong><span class="pill todo">À réserver</span></div>
+      <div class="p-nums num"><div><small>Total</small><b>507,00 €</b></div><div><small>Ma part</small><b>380,25 €</b></div><div><small>Victoire</small><b>126,75 €</b></div></div>
+    </div>
+    <div class="poste">
+      <div class="p-head"><strong>Miami Beach, Cardozo Hotel, 1 nuit</strong><span class="pill todo">À réserver</span></div>
+      <div class="p-nums num"><div><small>Total</small><b>213,00 €</b></div><div><small>Ma part</small><b>159,75 €</b></div><div><small>Victoire</small><b>53,25 €</b></div></div>
+    </div>
+    <div class="poste sum">
+      <div class="p-head"><strong>Total chiffré à ce jour</strong></div>
+      <div class="p-nums num"><div><small>Total</small><b>7 455,60 €</b></div><div><small>Ma part</small><b>5 591,70 €</b></div><div><small>Victoire</small><b>1 863,90 €</b></div></div>
+    </div>
+  </div>
+  <p class="vnote">Cardozo compté au tarif annulable de 213 € (181 € en non remboursable), Hyatt House au tarif non remboursable de 197 € (230 € pour l'autre tarif). Beachside au tarif Genius annulable de 507 € (suite 2 lits Queen, petit-déjeuner compris). Les montants sont ceux vus sur Booking, à confirmer à la réservation.</p>
+  <h3 class="sub">Ce que le voyage me coûte</h3>
+  <div class="list">
+    <div class="row"><span>Total des dépenses chiffrées</span><span class="num">7 455,60 €</span></div>
+    <div class="row"><span>Part de Victoire, réglée par ses parents</span><span class="num">- 1 863,90 €</span></div>
+    <div class="row"><span>Participation d'Antoine aux billets des garçons</span><span class="num">- 1 180,00 €</span></div>
+  </div>
+  <div class="total"><span>Mon coût net à ce jour</span><b class="num">4 411,70 €</b></div>
+  <h3 class="sub">La part de Victoire</h3>
+  <div class="list">
+    <div class="row"><span>Vols French bee</span><span class="num">791,40 €</span></div>
+    <div class="row"><span>Un quart des 7 hôtels</span><span class="num">1 072,50 €</span></div>
+    <div class="row"><span><strong>Total à ce jour</strong></span><span class="num"><strong>1 863,90 €</strong></span></div>
+    <div class="row"><span>Déjà versé par ses parents</span><span class="num">- 791,40 €</span></div>
+  </div>
+  <div class="total"><span>Restant dû, une fois les hôtels réservés</span><b class="num">1 072,50 €</b></div>
+  <h3 class="sub">Déjà reçu</h3>
+  <div class="list">
+    <div class="row"><span>Parents de Victoire</span><span class="num">791,40 €</span></div>
+    <div class="row"><span>Antoine</span><span class="num">1 180,00 €</span></div>
+  </div>
+  <h3 class="sub">Encore à chiffrer</h3>
+  <div class="list">
+    <div class="row"><span>Vol New York - Miami</span><span>4 places, le 19 juillet</span></div>
+    <div class="row"><span>Voiture de location</span><span>8 jours, essence et péages</span></div>
+    <div class="row"><span>Correction du billet French bee</span><span>Jusqu'à 100 €</span></div>
+    <div class="row"><span>ESTA</span><span>4 demandes</span></div>
+    <div class="row"><span>Bagages en soute</span><span>À partir de 50 € par valise et par trajet</span></div>
+    <div class="row"><span>Trajets à New York</span><span>Newark vers Manhattan le 15, LaGuardia le 19</span></div>
+    <div class="row"><span>Activités à réserver</span><span>Statue, Top of the Rock, Broadway, snorkeling, Kennedy Space Center</span></div>
+    <div class="row"><span>Repas et sorties</span><span>13 jours à 4</span></div>
+  </div>
+</section>
+
+<footer>
+  <span>French bee - référence G9HZHX - 02 57 84 00 60 (appel non surtaxé)</span>
+  <span>Gérer les billets sur <a href="https://www.frenchbee.com">frenchbee.com</a>, rubrique « Gérer ma réservation ».</span>
+</footer>
 
 </div>
 <script>
