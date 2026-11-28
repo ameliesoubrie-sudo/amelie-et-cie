@@ -128,6 +128,7 @@
 .vg .slot b{font-size:13px;font-weight:700;color:var(--muted)}
 .vg .places{display:flex;flex-wrap:wrap;gap:6px}
 .vg .parcours{font-size:14.5px;color:var(--ink);background:var(--paper);border-radius:8px;padding:10px 12px;line-height:1.5}
+.vg .photos img.pic[src$="statue_air.jpg"]{object-position:22% 50%!important}
 .vg .pic-card{text-decoration:none;color:inherit;display:block}
 .vg .photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px}
 .vg .photos figure{margin:0;background:#fff;padding:6px 6px 8px;border-radius:3px;box-shadow:0 6px 16px -8px rgba(43,37,48,.4)}
@@ -792,7 +793,9 @@
       sl[1].forEach(function(p){
         var lab = p[0], q = (p[1] || p[0]) + ', ' + o.city;
         if (typeof PH !== 'undefined' && PH[lab]) {
-          pics += '<a class="pic-card" href="' + g(q) + '" aria-label="' + lab + ', ouvrir dans Google Maps"><figure><img class="pic" loading="lazy" src="' + PH[lab] + '" alt="' + lab + '"><figcaption>' + lab + '</figcaption></figure></a>';
+          [].concat(PH[lab]).forEach(function(src, k){
+            pics += '<a class="pic-card" href="' + g(q) + '" aria-label="' + lab + ', ouvrir dans Google Maps"><figure><img class="pic" loading="lazy" src="' + src + '" alt="' + lab + '"><figcaption>' + (k === 0 ? lab : '&nbsp;') + '</figcaption></figure></a>';
+          });
         } else {
           chips += '<span class="pl"><a' + (p[2] ? ' class="star"' : '') + ' href="' + g(q) + '">' + lab + '</a><a class="ph" title="Voir des photos" aria-label="Photos : ' + lab + '" href="https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(q) + '">&#128247;</a></span>';
         }
@@ -823,6 +826,7 @@
     'Grand Central Terminal':'img/grandcentral.jpg','Chrysler Building':'img/chrysler.jpg','Bibliothèque publique':'img/bibli.jpg','Bryant Park':'img/bryant.jpg',
     'Empire State Building':'img/empire.jpg','Cinquième Avenue':'img/flatiron.jpg','Cathédrale Saint-Patrick':'img/stpatrick.jpg','Rockefeller Center':'img/rockefeller.jpg',
     'Top of the Rock':'img/toprock.jpg','Times Square':'img/timessquare.jpg',
+    'Bateau à Battery Park':'img/statue_bateau.jpg','Statue de la Liberté':['img/statue_air.jpg','img/statue_pelouse.jpg','img/statue_nuit.jpg'],'Ellis Island':['img/ellis_air.jpg','img/ellis_hall.jpg'],
     'Seven Mile Bridge':'img/keys_sevenmile.jpg','Bahia Honda State Park':'img/keys_bahia.jpg',"L'Overseas Highway":'img/keys_highway.jpg','Le port de Key West':'img/keys_port.jpg'
   };
   var ny = [
