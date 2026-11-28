@@ -127,6 +127,8 @@
 .vg .slot{display:flex;flex-direction:column;gap:6px}
 .vg .slot b{font-size:13px;font-weight:700;color:var(--muted)}
 .vg .places{display:flex;flex-wrap:wrap;gap:6px}
+.vg .places .pl{display:inline-flex;gap:4px}
+.vg .places a.ph{font-size:12px;padding:5px 9px;color:var(--rose-deep);background:var(--bg)}
 .vg .places a{text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px}
 .vg .places a.star{border-color:var(--rose-deep);font-weight:600}
 .vg .legend{font-size:13px;color:var(--muted)}
@@ -316,6 +318,9 @@
 .vg .poste.sum .p-nums small{color:#f3d8d0}
 .vg .p-nums b{font-weight:700}
 .vg .lieu>img.car{width:auto;max-width:230px;border-width:8px 8px 22px;align-self:flex-start}
+.vg .places .pl{display:inline-flex;gap:5px;align-items:center}
+.vg .places a.ph{font-family:var(--main);font-size:19px;font-weight:700;padding:2px 10px;background:var(--rose);color:var(--ink);transform:rotate(1.5deg)}
+.vg .places a.ph::before{content:"\1F4F7  "}
 
 </style>
 </head>
@@ -766,7 +771,7 @@
     if (o.tt) { h += '<div class="tt">'; o.tt.forEach(function(r){ h += '<div><span>' + r[0] + '</span><span>' + r[1] + '</span></div>'; }); h += '</div>'; }
     (o.slots || []).forEach(function(sl){
       h += '<div class="slot"><b>' + sl[0] + '</b><div class="places">';
-      sl[1].forEach(function(p){ var lab = p[0], q = (p[1] || p[0]) + ', ' + o.city; h += '<a' + (p[2] ? ' class="star"' : '') + ' href="' + g(q) + '">' + lab + '</a>'; });
+      sl[1].forEach(function(p){ var lab = p[0], q = (p[1] || p[0]) + ', ' + o.city; h += '<span class="pl"><a' + (p[2] ? ' class="star"' : '') + ' href="' + g(q) + '">' + lab + '</a><a class="ph" title="Voir des photos" aria-label="Photos : ' + lab + '" href="https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(q) + '">Photos</a></span>'; });
       h += '</div></div>';
     });
     if (o.note) h += '<p class="vnote">' + o.note + '</p>';
