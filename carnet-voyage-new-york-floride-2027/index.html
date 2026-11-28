@@ -127,6 +127,8 @@
 .vg .slot{display:flex;flex-direction:column;gap:6px}
 .vg .slot b{font-size:13px;font-weight:700;color:var(--muted)}
 .vg .places{display:flex;flex-wrap:wrap;gap:6px}
+.vg .parcours{font-size:14.5px;color:var(--ink);background:var(--paper);border-radius:8px;padding:10px 12px;line-height:1.5}
+.vg .pic-card{text-decoration:none;color:inherit;display:block}
 .vg .photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px}
 .vg .photos figure{margin:0;background:#fff;padding:6px 6px 8px;border-radius:3px;box-shadow:0 6px 16px -8px rgba(43,37,48,.4)}
 .vg .photos img{width:100%;height:190px;object-fit:cover;display:block;border-radius:2px}
@@ -333,6 +335,8 @@
 .vg .photos figcaption{font-family:var(--main)!important;font-size:21px!important;font-weight:700;line-height:1.1;padding-top:8px;color:var(--ink)}
 .vg .photos img{height:190px}
 .vg .photos img.pic{height:190px!important;object-fit:cover!important;aspect-ratio:auto!important;width:100%}
+.vg .parcours{background:var(--paper);border-radius:3px;padding:12px 14px;font-size:15.5px;line-height:1.55;box-shadow:0 4px 10px rgba(74,59,55,.08)}
+.vg .pic-card{display:block;text-decoration:none}
 
 </style>
 </head>
@@ -782,11 +786,21 @@
     if (o.drive) h += '<p class="drive">' + o.drive + '</p>';
     if (o.tt) { h += '<div class="tt">'; o.tt.forEach(function(r){ h += '<div><span>' + r[0] + '</span><span>' + r[1] + '</span></div>'; }); h += '</div>'; }
     (o.slots || []).forEach(function(sl){
-      h += '<div class="slot"><b>' + sl[0] + '</b><div class="places">';
-      sl[1].forEach(function(p){ var lab = p[0], q = (p[1] || p[0]) + ', ' + o.city; h += '<span class="pl"><a' + (p[2] ? ' class="star"' : '') + ' href="' + g(q) + '">' + lab + '</a><a class="ph" title="Voir des photos" aria-label="Photos : ' + lab + '" href="https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(q) + '">&#128247;</a></span>'; });
-      h += '</div></div>';
+      h += '<div class="slot"><b>' + sl[0] + '</b>';
+      if (sl[2]) h += '<p class="parcours">' + sl[2] + '</p>';
+      var chips = '', pics = '';
+      sl[1].forEach(function(p){
+        var lab = p[0], q = (p[1] || p[0]) + ', ' + o.city;
+        if (typeof PH !== 'undefined' && PH[lab]) {
+          pics += '<a class="pic-card" href="' + g(q) + '" aria-label="' + lab + ', ouvrir dans Google Maps"><figure><img class="pic" loading="lazy" src="' + PH[lab] + '" alt="' + lab + '"><figcaption>' + lab + '</figcaption></figure></a>';
+        } else {
+          chips += '<span class="pl"><a' + (p[2] ? ' class="star"' : '') + ' href="' + g(q) + '">' + lab + '</a><a class="ph" title="Voir des photos" aria-label="Photos : ' + lab + '" href="https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(q) + '">&#128247;</a></span>';
+        }
+      });
+      if (pics) h += '<div class="photos">' + pics + '</div>';
+      if (chips) h += '<div class="places">' + chips + '</div>';
+      h += '</div>';
     });
-    if (o.photos) { h += '<div class="photos">'; o.photos.forEach(function(f){ h += '<figure><img class="pic" loading="lazy" src="' + f[0] + '" alt="' + f[1] + '"><figcaption>' + f[1] + '</figcaption></figure>'; }); h += '</div>'; }
     if (o.note) h += '<p class="vnote">' + o.note + '</p>';
     if (o.sleep) {
       h += '<div class="sleep"><div class="sleep-top"><strong>' + o.sleep[0] + '</strong><span class="pill todo">' + (o.sleep[2] || 'À réserver') + '</span></div>' + (o.sleep[6] ? '<img class="same" src="' + o.sleep[6] + '" alt="Photo de l hôtel">' : '') + '<div class="go">'
@@ -805,25 +819,42 @@
     return h + '</article>';
   }
   var NY = 'New York, NY';
+  var PH = {
+    'Grand Central Terminal':'img/grandcentral.jpg','Chrysler Building':'img/chrysler.jpg','Bibliothèque publique':'img/bibli.jpg','Bryant Park':'img/bryant.jpg',
+    'Empire State Building':'img/empire.jpg','Cinquième Avenue':'img/flatiron.jpg','Cathédrale Saint-Patrick':'img/stpatrick.jpg','Rockefeller Center':'img/rockefeller.jpg',
+    'Top of the Rock':'img/toprock.jpg','Times Square':'img/timessquare.jpg'
+  };
   var ny = [
-    {d:'Jeudi 15 juillet', t:'Le New York des films', city:NY, photos:[['img/grandcentral.jpg','Grand Central Terminal'],['img/chrysler.jpg','Chrysler Building'],['img/bibli.jpg','Bibliothèque publique'],['img/bryant.jpg','Bryant Park'],['img/empire.jpg','Empire State Building'],['img/flatiron.jpg','Flatiron Building'],['img/stpatrick.jpg','Cathédrale Saint-Patrick'],['img/rockefeller.jpg','Rockefeller Center'],['img/toprock.jpg','Top of the Rock'],['img/timessquare.jpg','Times Square']], slots:[
-      ['Matin', [['Grand Central Terminal',0,1],['Chrysler Building'],['Bibliothèque publique','New York Public Library Main Branch'],['Bryant Park'],['Empire State Building']]],
-      ['Après-midi', [['Cinquième Avenue','Fifth Avenue'],['Flatiron Building'],['Cathédrale Saint-Patrick',"St. Patrick's Cathedral"],['Rockefeller Center']]],
-      ['Soir', [['Top of the Rock',0,1],['Times Square']]]],
+    {d:'Jeudi 15 juillet', t:'Le New York des films', city:NY, slots:[
+      ['Matin', [['Bibliothèque publique','New York Public Library Main Branch'],['Bryant Park'],['Grand Central Terminal',0,1],['Chrysler Building'],['Empire State Building']],
+        "Parcours : on avance d'ouest en est le long de la 42e Rue, sans revenir en arrière. De l'hôtel, la bibliothèque et Bryant Park sont à 10 min à pied. Ensuite 10 min vers l'est jusqu'à Grand Central, et le Chrysler Building est à 2 min juste après. Pour finir, métro 6 de Grand Central à 33 St (1 arrêt), puis 5 min à pied jusqu'à l'Empire State Building."],
+      ['Après-midi', [['Cinquième Avenue','Fifth Avenue'],['Rockefeller Center'],['Cathédrale Saint-Patrick',"St. Patrick's Cathedral"]],
+        "Parcours : de l'Empire State Building, 15 min à pied vers le sud par la Cinquième Avenue jusqu'au Flatiron Building. Retour en métro N, R ou W de 23 St à 49 St (environ 12 min, sans changement), puis 8 min à pied vers l'est : Rockefeller Center est juste en face de la cathédrale Saint-Patrick, et la Cinquième Avenue y est pleine de grandes vitrines."],
+      ['Soir', [['Top of the Rock',0,1],['Times Square']],
+        "Parcours : monter au Top of the Rock environ 1 h avant le coucher du soleil (vers 19 h 15, coucher vers 20 h 25), créneau à réserver. Ensuite 15 min à pied vers l'ouest jusqu'à Times Square, puis 10 min à pied pour rentrer à l'hôtel."]],
       note:"Monter au Top of the Rock une heure avant le coucher du soleil, pour photographier l'Empire State Building depuis la terrasse."},
     {d:'Vendredi 16 juillet', t:'Statue de la Liberté et Brooklyn', city:NY, slots:[
-      ['Matin', [['Bateau à Battery Park','Statue City Cruises Battery Park'],['Statue de la Liberté','Statue of Liberty',1],['Ellis Island']]],
-      ['Après-midi', [['Wall Street'],['Le taureau','Charging Bull'],['Mémorial du 11 septembre','9/11 Memorial'],['Oculus'],['One World Trade Center'],['Brooklyn Bridge','Brooklyn Bridge Pedestrian Walkway',1]]],
-      ['Soir', [['DUMBO, Washington Street','Washington Street Dumbo Manhattan Bridge View',1],['Brooklyn Heights','Brooklyn Heights Promenade'],['Brooklyn Bridge Park',0,1]]]],
+      ['Matin', [['Bateau à Battery Park','Statue City Cruises Battery Park'],['Statue de la Liberté','Statue of Liberty',1],['Ellis Island']],
+        "Parcours : de l'hôtel, métro 1 depuis Times Sq-42 St jusqu'à South Ferry (environ 25 min), puis 5 min à pied jusqu'à Battery Park. Prendre le bateau tôt, vers 8 h 30 ou 9 h : arrêt à la Statue de la Liberté, puis à Ellis Island, et retour au même ponton. Compter 4 à 5 h avec les files."],
+      ['Après-midi', [['Le taureau','Charging Bull'],['Wall Street'],['Mémorial du 11 septembre','9/11 Memorial'],['Oculus'],['One World Trade Center'],['Brooklyn Bridge','Brooklyn Bridge Pedestrian Walkway',1]],
+        "Parcours : tout se fait à pied en remontant vers le nord. Le taureau (5 min depuis Battery Park), Wall Street (5 min), puis 15 min jusqu'au mémorial du 11 septembre, à côté de l'Oculus et de la One World Trade Center. Ensuite 15 à 20 min à pied jusqu'au Brooklyn Bridge, que l'on traverse vers Brooklyn (30 à 40 min)."],
+      ['Soir', [['DUMBO, Washington Street','Washington Street Dumbo Manhattan Bridge View',1],['Brooklyn Bridge Park',0,1],['Brooklyn Heights','Brooklyn Heights Promenade']],
+        "Parcours : le pont arrive à 10 min de DUMBO. Washington Street d'abord, puis le Brooklyn Bridge Park au bord de l'eau (5 min), puis la promenade de Brooklyn Heights vers le sud (20 min à pied) à la tombée de la nuit. Retour : métro 2 ou 3 depuis Clark St jusqu'à Times Sq-42 St, sans changement (environ 25 min)."]],
       note:"Rester au Brooklyn Bridge Park jusqu'à la tombée de la nuit pour les photos."},
     {d:'Samedi 17 juillet', t:'Central Park et les beaux quartiers', city:NY, slots:[
-      ['Matin', [['Bethesda Terrace',0,1],['Bow Bridge'],['The Mall','The Mall Central Park'],['Strawberry Fields']]],
-      ['Après-midi', [['Metropolitan Museum of Art'],["ou musée d'Histoire naturelle",'American Museum of Natural History'],['Madison Avenue','Madison Avenue Upper East Side']]],
-      ['Soir', [['Comédie musicale à Broadway','Broadway Theater District',1]]]]},
+      ['Matin', [['Strawberry Fields'],['Bow Bridge'],['Bethesda Terrace',0,1],['The Mall','The Mall Central Park']],
+        "Parcours : on entre par l'ouest et on traverse le parc vers l'est. Métro C de 42 St-Port Authority à 72 St (environ 15 min), Strawberry Fields est tout de suite à l'entrée. Puis 15 min à pied jusqu'au Bow Bridge, 5 min jusqu'à Bethesda Terrace, et The Mall est juste au sud, une allée bordée d'arbres."],
+      ['Après-midi', [['Metropolitan Museum of Art'],["ou musée d'Histoire naturelle",'American Museum of Natural History'],['Madison Avenue','Madison Avenue Upper East Side']],
+        "Parcours : du Mall, 25 min à pied à travers le parc vers l'est jusqu'au Metropolitan Museum (82e Rue, Cinquième Avenue), visite de 2 h à 2 h 30, puis on redescend Madison Avenue à pied pour les vitrines. Si on préfère le musée d'Histoire naturelle, il est côté ouest, à 8 min à pied de Strawberry Fields : le visiter le matin avant le parc."],
+      ['Soir', [['Comédie musicale à Broadway','Broadway Theater District',1]],
+        "Parcours : retour à l'hôtel pour se changer, puis le théâtre est à 10 min à pied, tout près de Times Square. Arriver 30 min avant le début."]]},
     {d:'Dimanche 18 juillet', t:'Le New York plus tendance', city:NY, slots:[
-      ['Matin', [['Hudson Yards et le Vessel','Vessel Hudson Yards'],['The High Line',0,1],['Chelsea Market'],['Little Island']]],
-      ['Après-midi', [['Meatpacking District'],['West Village',0,1],['Washington Square','Washington Square Park'],['SoHo'],['Little Italy'],['Chinatown']]],
-      ['Soir', [['Dîner dans le West Village','West Village restaurants']]]]}
+      ['Matin', [['Hudson Yards et le Vessel','Vessel Hudson Yards'],['The High Line',0,1],['Chelsea Market'],['Little Island']],
+        "Parcours : métro 7 de Times Sq-42 St à 34 St-Hudson Yards (1 arrêt, 5 min). Hudson Yards et le Vessel, puis la High Line du nord vers le sud (2 km, environ 1 h avec les arrêts). On sort à la 14e ou 16e Rue : Chelsea Market est à 3 min, puis Little Island, au bord de l'Hudson, à 10 min à pied."],
+      ['Après-midi', [['Meatpacking District'],['West Village',0,1],['Washington Square','Washington Square Park'],['SoHo'],['Little Italy'],['Chinatown']],
+        "Parcours : on descend vers le sud-est sans revenir en arrière. Meatpacking District et West Village sont à 5 à 10 min de Little Island, puis 15 min à pied vers l'est jusqu'à Washington Square, 10 min vers le sud jusqu'à SoHo, puis Little Italy et Chinatown, collés l'un à l'autre."],
+      ['Soir', [['Dîner à Chinatown ou Little Italy','Chinatown restaurants']],
+        "Parcours : on dîne là où la journée se termine, à Chinatown ou Little Italy, puis retour direct à l'hôtel en métro N, R ou W depuis Canal St (environ 20 min)."]]}
   ];
   var FL = 'Florida';
   var fl = [
