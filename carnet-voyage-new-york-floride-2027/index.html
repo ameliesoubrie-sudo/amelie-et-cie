@@ -128,6 +128,8 @@
 .vg .slot b{font-size:13px;font-weight:700;color:var(--muted)}
 .vg .places{display:flex;flex-wrap:wrap;gap:6px}
 .vg .parcours{font-size:14.5px;color:var(--ink);background:var(--paper);border-radius:8px;padding:10px 12px;line-height:1.5}
+.vg .photos .pic-card:has(figure.wide){grid-column:1/-1}
+.vg .photos figure.wide img.pic{height:auto!important;aspect-ratio:3/2!important}
 .vg .pic-card{text-decoration:none;color:inherit;display:block}
 .vg .photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px}
 .vg .photos figure{margin:0;background:#fff;padding:6px 6px 8px;border-radius:3px;box-shadow:0 6px 16px -8px rgba(43,37,48,.4)}
@@ -337,6 +339,9 @@
 .vg .photos img.pic{height:190px!important;object-fit:cover!important;aspect-ratio:auto!important;width:100%}
 .vg .parcours{background:var(--paper);border-radius:3px;padding:12px 14px;font-size:15.5px;line-height:1.55;box-shadow:0 4px 10px rgba(74,59,55,.08)}
 .vg .pic-card{display:block;text-decoration:none}
+.vg .photos .pic-card:has(figure.wide){grid-column:1/-1}
+.vg .photos figure.wide{grid-column:auto}
+.vg .photos figure.wide img.pic{height:auto!important;aspect-ratio:3/2!important}
 
 </style>
 </head>
@@ -792,7 +797,7 @@
       sl[1].forEach(function(p){
         var lab = p[0], q = (p[1] || p[0]) + ', ' + o.city;
         if (typeof PH !== 'undefined' && PH[lab]) {
-          pics += '<a class="pic-card" href="' + g(q) + '" aria-label="' + lab + ', ouvrir dans Google Maps"><figure><img class="pic" loading="lazy" src="' + PH[lab] + '" alt="' + lab + '"><figcaption>' + lab + '</figcaption></figure></a>';
+          pics += '<a class="pic-card" href="' + g(q) + '" aria-label="' + lab + ', ouvrir dans Google Maps"><figure><img class="pic" loading="lazy" onload="if(this.naturalWidth>this.naturalHeight*1.15)this.closest(\'figure\').classList.add(\'wide\')" src="' + PH[lab] + '" alt="' + lab + '"><figcaption>' + lab + '</figcaption></figure></a>';
         } else {
           chips += '<span class="pl"><a' + (p[2] ? ' class="star"' : '') + ' href="' + g(q) + '">' + lab + '</a><a class="ph" title="Voir des photos" aria-label="Photos : ' + lab + '" href="https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(q) + '">&#128247;</a></span>';
         }
@@ -822,7 +827,8 @@
   var PH = {
     'Grand Central Terminal':'img/grandcentral.jpg','Chrysler Building':'img/chrysler.jpg','Bibliothèque publique':'img/bibli.jpg','Bryant Park':'img/bryant.jpg',
     'Empire State Building':'img/empire.jpg','Cinquième Avenue':'img/flatiron.jpg','Cathédrale Saint-Patrick':'img/stpatrick.jpg','Rockefeller Center':'img/rockefeller.jpg',
-    'Top of the Rock':'img/toprock.jpg','Times Square':'img/timessquare.jpg'
+    'Top of the Rock':'img/toprock.jpg','Times Square':'img/timessquare.jpg',
+    'Seven Mile Bridge':'img/keys_sevenmile.jpg','Bahia Honda State Park':'img/keys_bahia.jpg',"L'Overseas Highway":'img/keys_highway.jpg','Le port de Key West':'img/keys_port.jpg'
   };
   var ny = [
     {d:'Jeudi 15 juillet', t:'Le New York des films', city:NY, slots:[
@@ -866,12 +872,15 @@
       note:"Horaires calés sur le vol Delta de 9:00 (arrivée 12:21), à confirmer après la réservation.", sleep:['Nuit à Islamorada','Islamorada, Florida','Choisi, à réserver',[
         ['La Siesta Resort & Villas','80241 Overseas Highway, Islamorada, FL 33036','4 étoiles en bord de mer, noté 8,2, piscine. Suite Studio avec 2 lits Queen-Size, vue sur jardin : 2 grands lits doubles et 1 canapé-lit, 50 m², balcon. Vu sur Booking : 390 € taxes comprises (recherche 2 adultes et 2 enfants de 15 ans, séjour gratuit pour les enfants), annulation gratuite avant le 5 juillet 2027, rien à payer avant le 3 juillet. Petit-déjeuner en supplément, à régler sur place.','La Siesta Resort & Villas Islamorada','img/lasiesta.jpg','&group_adults=2&no_rooms=1&group_children=2&age=15&age=15']],'2027-07-19','2027-07-20']},
     {d:'Mardi 20 juillet', t:'La route mythique des Keys', city:FL, drive:"Islamorada - Key West : environ 130 km, 2 h de route étalées sur la journée par l'Overseas Highway.", slots:[
-      ['Les arrêts', [["Robbie's Marina","Robbie's of Islamorada"],['Hôpital des tortues, Marathon','The Turtle Hospital Marathon'],['Seven Mile Bridge',0,1],['Bahia Honda State Park',0,1]]]],
+      ['Les arrêts', [["L'Overseas Highway",'Overseas Highway Florida Keys',1],["Robbie's Marina","Robbie's of Islamorada"],['Hôpital des tortues, Marathon','The Turtle Hospital Marathon'],['Seven Mile Bridge',0,1],['Bahia Honda State Park',0,1]],
+        "Parcours : on suit l'Overseas Highway (US-1) vers le sud-ouest, toujours dans le même sens. Robbie's à Islamorada au départ, Marathon et l'hôpital des tortues à environ 45 min, le Seven Mile Bridge juste après Marathon (une dizaine de minutes de traversée), Bahia Honda à 10 min de plus, puis Key West à environ 1 h 15. Le Seven Mile Bridge se prend pendant la belle lumière de l'après-midi."]],
       sleep:['Nuit à Key West (1 sur 3) : Santa Maria Suites Resort, 3 nuits du 20 au 23 juillet','Key West, Florida','Choisi, à réserver',[
         ['Santa Maria Suites Resort','1401 Simonton Street, Key West, FL 33040','4 étoiles, noté 9,2, piscine, parking privé sur place. Villa 2 chambres avec vue sur le jardin : un grand lit double par chambre, canapé-lit au salon, 84 m², balcon, cuisine avec lave-vaisselle. Vu sur Booking : 1 396 € taxes comprises pour 3 nuits (recherche 2 adultes et 2 enfants de 15 ans), annulation gratuite avant le 6 juillet 2027, rien à payer avant le 4 juillet.','Santa Maria Suites Resort Key West','img/santamaria.jpg','&group_adults=2&no_rooms=1&group_children=2&age=15&age=15']],'2027-07-20','2027-07-23']},
     {d:'Mercredi 21 juillet', t:'Key West', city:'Key West, Florida', slots:[
-      ['Matin', [['Old Town','Old Town Key West',1],['Maison de Hemingway','Ernest Hemingway Home and Museum'],['Southernmost Point']]],
-      ['Après-midi', [['Plage de Fort Zachary Taylor','Fort Zachary Taylor Historic State Park'],['Piscine de l\'hôtel','Key West']]],
+      ['Matin', [['Old Town','Old Town Key West',1],['Le port de Key West','Key West Harbor Walk'],['Maison de Hemingway','Ernest Hemingway Home and Museum'],['Southernmost Point']],
+        "Parcours : Key West se fait à pied ou à vélo. On commence par le centre historique et le port, puis la maison d'Hemingway, puis le Southernmost Point, le point le plus au sud des États-Unis, avant la chaleur de la mi-journée."],
+      ['Après-midi', [['Plage de Fort Zachary Taylor','Fort Zachary Taylor Historic State Park'],['Piscine de l\'hôtel','Key West']],
+        "Parcours : plage à Fort Zachary Taylor (la plus belle de Key West), puis retour à l'hôtel pour la piscine avant le coucher du soleil."],
       ['Soir', [['Coucher de soleil à Mallory Square','Mallory Square',1]]]],
       sleep:['Nuit à Key West (2 sur 3) : on dort au même hôtel, Santa Maria Suites Resort','1401 Simonton Street, Key West, FL 33040','Même hôtel',null,null,null,'img/santamaria.jpg']},
     {d:'Jeudi 22 juillet', t:'Journée tranquille à Key West', city:'Key West, Florida', drive:'Aucune route : la voiture reste au parking.', slots:[
