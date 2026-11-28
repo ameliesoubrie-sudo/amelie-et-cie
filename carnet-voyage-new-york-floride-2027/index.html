@@ -174,6 +174,16 @@
 .vg .vhotel{padding:28px}
 .vg .near{grid-template-columns:repeat(4,1fr)}}
 @media (prefers-reduced-motion:reduce){}
+.vg .mapbox{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line,#e3dccf);background:#eef3f1}
+.vg #vmap{height:420px;width:100%}
+.vg .mapfail{display:none;position:absolute;inset:0;margin:0;padding:24px;text-align:center;align-content:center;background:#f6f1e7;font-size:15px}
+.vg .mapbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.vg .mapcap{font-size:14px;opacity:.8;flex:1 1 220px}
+.vg .vmk span{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#1d2b3a;color:#fff;font:700 13px sans-serif;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.vg .vveh span{display:flex;align-items:center;justify-content:center;font-size:26px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+.vg #carte .leaflet-container img.leaflet-tile{max-width:none!important;width:256px!important;height:256px!important;aspect-ratio:auto!important}
+.vg #carte .leaflet-container img{max-width:none!important;box-shadow:none;border:0;border-radius:0}
+@media (max-width:640px){.vg #vmap{height:340px}}
 /* ===== couche scrapbook : papier, washi, polaroids, Caveat ===== */
 .vg{
   --bg:#fff; --paper:#F8E8E3; --rose:#F3C9C4; --rose-deep:#A8604F; --ink:#4A3B37; --muted:#7C6660;
@@ -371,6 +381,7 @@
   </div>
   <div class="count"><b class="num" id="days">229</b><span id="daysLabel">jours avant le décollage d'Orly</span></div>
   <nav class="v-nav" aria-label="Aller à">
+    <a href="#carte">Carte</a>
     <a href="#aller">Vol aller</a>
     <a href="#bagages">Bagages</a>
     <a href="#newyork">New York</a>
@@ -385,6 +396,116 @@
   <strong>En cours : mon prénom sur le billet</strong>
   <p>Mon billet est émis au nom de « SOUBRIE SOUBRIE ». À faire corriger par French bee au 02 57 84 00 60, en demandant une correction d'erreur de saisie (100 € de frais possibles).</p>
 </div>
+
+<section id="carte">
+  <p class="step">Le voyage en un coup d'oeil</p>
+  <h2>La carte du voyage</h2>
+  <div class="mapbox">
+    <div id="vmap" aria-label="Carte du trajet"></div>
+    <p class="mapfail" id="mapfail">La carte s'affiche sur la version en ligne du carnet, sur amelieetcie.fr.</p>
+  </div>
+  <div class="mapbar">
+    <button type="button" class="vbtn main" id="mapPlay">&#9654; Lecture du voyage</button>
+    <button type="button" class="vbtn" id="mapReset">Tout afficher</button>
+    <span class="mapcap" id="mapCap">Paris, Orly, vers New York.</span>
+  </div>
+</section>
+<script>
+(function(){
+  var box=document.getElementById("vmap"); if(!box) return;
+  var fail=document.getElementById("mapfail"), cap=document.getElementById("mapCap");
+  var stops=[
+    {n:"Paris Orly",p:[48.7233,2.3794],t:"Départ le 14 juillet, 18h50"},
+    {n:"New York",p:[40.7484,-73.9857],t:"14 au 19 juillet : Newark, puis Manhattan"},
+    {n:"Miami",p:[25.7959,-80.2870],t:"19 juillet : arrivée en avion, voiture de location"},
+    {n:"Islamorada",p:[24.9360,-80.6270],t:"1 nuit, La Siesta Resort"},
+    {n:"Key West",p:[24.5551,-81.7800],t:"3 nuits, Santa Maria Suites"},
+    {n:"Naples",p:[26.1420,-81.7948],t:"1 nuit, Hyatt House"},
+    {n:"Cocoa Beach",p:[28.3200,-80.6076],t:"2 nuits, Cap Canaveral"},
+    {n:"Miami Beach",p:[25.7790,-80.1300],t:"Dernières nuits, Cardozo, puis vol retour le 27 juillet"}
+  ];
+  var EWR=[40.6895,-74.1745], LGA=[40.7769,-73.8740];
+  function arc(a,b,k){var mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,dx=b[1]-a[1],dy=b[0]-a[0];
+    var c=[mx+Math.abs(dx)*k, my-dy*0.0]; var pts=[];
+    for(var i=0;i<=60;i++){var t=i/60,u=1-t;pts.push([u*u*a[0]+2*u*t*c[0]+t*t*b[0],u*u*a[1]+2*u*t*c[1]+t*t*b[1]]);}
+    return pts;}
+  var segs=[
+    {k:"air",c:"#e0568a",v:"✈️",l:"Paris Orly vers New York Newark, vol French bee BF720",pts:arc(stops[0].p,EWR,0.18),z:"all"},
+    {k:"road",c:"#8a8a8a",v:"🚕",l:"Newark vers Manhattan",pts:[EWR,stops[1].p],z:"ny"},
+    {k:"air",c:"#e0568a",v:"✈️",l:"New York LaGuardia vers Miami, vol Delta",pts:arc([40.7769,-73.8740],stops[2].p,0.12),z:"us"},
+    {k:"car",c:"#1f6f78",v:"🚙",l:"Miami vers Islamorada, par Key Largo",way:[stops[2].p,stops[3].p],z:"fl"},
+    {k:"car",c:"#1f6f78",v:"🚙",l:"Islamorada vers Key West, route des Keys",way:[stops[3].p,stops[4].p],z:"keys"},
+    {k:"car",c:"#1f6f78",v:"🚙",l:"Key West vers Naples, par les Everglades",way:[stops[4].p,[25.8565,-81.0320],stops[5].p],z:"fl"},
+    {k:"car",c:"#1f6f78",v:"🚙",l:"Naples vers Cocoa Beach",way:[stops[5].p,stops[6].p],z:"fl"},
+    {k:"car",c:"#1f6f78",v:"🚙",l:"Cap Canaveral vers Miami Beach, par Palm Beach",way:[stops[6].p,[26.7056,-80.0364],stops[7].p],z:"fl"},
+    {k:"air",c:"#e0568a",v:"✈️",l:"Miami vers Paris, vol retour le 27 juillet",pts:arc(stops[2].p,stops[0].p,0.22),z:"all"}
+  ];
+  var views={all:[[22,-82],[50,12]],ny:[[40.60,-74.25],[40.85,-73.85]],us:[[24,-84],[42,-72]],fl:[[24.3,-82.3],[28.8,-79.8]],keys:[[24.4,-81.9],[25.2,-80.4]]};
+  function load(cb){
+    var l=document.createElement("link"); l.rel="stylesheet"; l.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"; document.head.appendChild(l);
+    var s=document.createElement("script"); s.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"; s.onload=cb; document.head.appendChild(s);
+  }
+  function road(seg){
+    var pts=seg.way.map(function(p){return p[1]+","+p[0];}).join(";");
+    var url="https://router.project-osrm.org/route/v1/driving/"+pts+"?overview=full&geometries=geojson";
+    return new Promise(function(ok){
+      var done=false; var tm=setTimeout(function(){if(!done){done=true;seg.pts=seg.way;ok();}},9000);
+      fetch(url).then(function(r){return r.json();}).then(function(j){
+        if(done) return; done=true; clearTimeout(tm);
+        try{seg.pts=j.routes[0].geometry.coordinates.map(function(c){return [c[1],c[0]];});}catch(e){seg.pts=seg.way;}
+        ok();
+      }).catch(function(){if(!done){done=true;clearTimeout(tm);seg.pts=seg.way;ok();}});
+    });
+  }
+  function start(){
+    fail.style.display="none";
+    var map=L.map(box,{scrollWheelZoom:false,zoomControl:true});
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{maxZoom:18,attribution:"&copy; OpenStreetMap, &copy; CARTO"}).addTo(map);
+    function view(z){map.flyToBounds(views[z],{duration:1.1,padding:[10,10]});}
+    map.fitBounds(views.all);
+    stops.forEach(function(s,i){
+      var ic=L.divIcon({className:"vmk",html:"<span>"+(i+1)+"</span>",iconSize:[28,28],iconAnchor:[14,14]});
+      L.marker(s.p,{icon:ic}).addTo(map).bindPopup("<b>"+s.n+"</b><br>"+s.t);
+    });
+    var layers=[], vehicle=null, running=false, token=0;
+    function clear(){layers.forEach(function(x){map.removeLayer(x);});layers=[];if(vehicle){map.removeLayer(vehicle);vehicle=null;}}
+    function drawAll(){
+      clear(); segs.forEach(function(sg){
+        layers.push(L.polyline(sg.pts,{color:sg.c,weight:sg.k==="air"?3:4,dashArray:sg.k==="air"?"2 9":null,opacity:.9}).addTo(map));
+      });
+    }
+    function play(){
+      var my=++token; running=true; clear();
+      var btn=document.getElementById("mapPlay"); btn.disabled=true;
+      var i=0;
+      function next(){
+        if(my!==token) return;
+        if(i>=segs.length){cap.textContent="Le voyage est bouclé, retour à Paris le 28 juillet.";btn.disabled=false;running=false;if(vehicle){map.removeLayer(vehicle);vehicle=null;}view("all");return;}
+        var sg=segs[i++]; cap.textContent=sg.l; view(sg.z);
+        var line=L.polyline([],{color:sg.c,weight:sg.k==="air"?3:4,dashArray:sg.k==="air"?"2 9":null}).addTo(map); layers.push(line);
+        if(!vehicle){vehicle=L.marker(sg.pts[0],{icon:L.divIcon({className:"vveh",html:"<span>"+sg.v+"</span>",iconSize:[34,34],iconAnchor:[17,17]}),zIndexOffset:1000}).addTo(map);}
+        else{vehicle.setIcon(L.divIcon({className:"vveh",html:"<span>"+sg.v+"</span>",iconSize:[34,34],iconAnchor:[17,17]}));}
+        var n=sg.pts.length, dur=sg.k==="air"?4200:Math.min(6500,Math.max(2500,n*5)), t0=null;
+        setTimeout(function(){
+          function step(ts){
+            if(my!==token) return;
+            if(t0===null) t0=ts; var f=Math.min(1,(ts-t0)/dur), idx=Math.max(1,Math.floor(f*(n-1)));
+            line.setLatLngs(sg.pts.slice(0,idx+1)); vehicle.setLatLng(sg.pts[idx]);
+            if(f<1) requestAnimationFrame(step); else setTimeout(next,500);
+          }
+          requestAnimationFrame(step);
+        },1200);
+      }
+      next();
+    }
+    document.getElementById("mapPlay").onclick=play;
+    document.getElementById("mapReset").onclick=function(){token++;running=false;document.getElementById("mapPlay").disabled=false;cap.textContent="Tout le trajet : 3 vols, 1 voiture, 13 nuits.";drawAll();map.fitBounds(views.all);};
+    Promise.all(segs.filter(function(x){return x.way;}).map(road)).then(function(){drawAll();cap.textContent="Appuie sur Lecture pour voir le voyage s'animer.";});
+  }
+  setTimeout(function(){if(!window.L) fail.style.display="block";},5000);
+  load(function(){start();});
+})();
+</script>
 
 <section id="aller">
   <p class="step">Mercredi 14 juillet</p>
