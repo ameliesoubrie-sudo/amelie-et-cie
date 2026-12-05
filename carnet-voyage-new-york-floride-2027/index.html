@@ -44,6 +44,15 @@
 .vg .pill{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}
 .vg .ok{background:var(--night);color:#fff}
 .vg .todo{background:#f6ecdf;color:#7d5c36}
+.vg .day{gap:16px}
+.vg .day-head small{display:inline-block;align-self:flex-start;font-size:17px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:#fff;background:var(--night);padding:5px 12px;border-radius:4px}
+.vg .day-head h3{font-size:29px}
+.vg .tt div{grid-template-columns:70px 1fr;font-size:16.5px;padding:9px 0}
+.vg .tt span:first-child{font-size:18px;font-weight:800}
+.vg .slot b{font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--night);border-left:4px solid var(--night);padding-left:9px}
+.vg .parcours{font-size:15.5px;line-height:1.6}
+.vg .places a{font-size:15px;padding:7px 13px}
+.vg .row{font-size:16px}
 .vg .row .pill.ok,.vg .list .pill.ok,.vg .go .pill.ok{color:#fff}
 .vg .row .pill.todo,.vg .list .pill.todo{color:#5a3f20}
 .vg .ticket{border:1px solid var(--line);border-radius:18px;background:var(--bg);box-shadow:0 10px 30px -18px rgba(168,93,112,.45);overflow:hidden}
@@ -188,6 +197,7 @@
 @media (max-width:640px){.vg #vmap{height:340px}}
 .vg .photos.natural{grid-template-columns:1fr 1fr}
 .vg .photos.natural img.pic{height:auto!important;object-fit:contain!important;aspect-ratio:auto!important}
+.vg .photos.natural .pic-card:last-child:nth-child(odd){grid-column:1/-1}
 /* ===== couche scrapbook : papier, washi, polaroids, Caveat ===== */
 .vg{
   --bg:#fff; --paper:#F8E8E3; --rose:#F3C9C4; --rose-deep:#A8604F; --ink:#4A3B37; --muted:#7C6660;
@@ -355,6 +365,30 @@
 
 .vg .row .pill.ok,.vg .list .pill.ok,.vg .go .pill.ok{color:#fff}
 .vg .row .pill.todo,.vg .list .pill.todo{color:var(--ink)}
+
+.vg .photos.natural img.pic{height:auto!important;object-fit:contain!important;aspect-ratio:auto!important}
+.vg .photos.natural{grid-template-columns:1fr 1fr!important}
+.vg .photos.natural .pic-card:last-child:nth-child(odd){grid-column:1/-1}
+
+/* Lisibilité : dates et horaires plus grands, moins de rotations */
+.vg .day,.vg .lieu,.vg .poste,.vg .ticket,.vg .map,.vg .gmap,.vg .vnote,.vg .alert,.vg .seat,.vg .pill,.vg .chip,.vg .vbtn,.vg .places a,.vg .photos figure,.vg .v-nav a,.vg .hot img,.vg .vhotel>img,.vg .lieu>img,.vg .sleep img.same,.vg .step,.vg .kicker,.vg .day-head small{transform:none!important}
+.vg .day::before{display:none}
+.vg .day{gap:18px;padding:22px 18px 20px}
+.vg .day-head{gap:8px}
+.vg .day-head small{font-family:var(--body);font-size:19px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:#fff;background:var(--rose-deep);padding:6px 14px;border-radius:4px;align-self:flex-start}
+.vg .day-head h3{font-size:32px;line-height:1.12}
+.vg .tt div{grid-template-columns:76px 1fr;padding:10px 0;font-size:17px;align-items:baseline}
+.vg .tt span:first-child{font-family:var(--body);font-size:20px;font-weight:800;color:var(--rose-deep)}
+.vg .slot{gap:10px;margin-top:6px}
+.vg .slot b{font-family:var(--body);font-size:17px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--rose-deep);border-left:4px solid var(--rose-deep);padding-left:10px}
+.vg .parcours{font-size:16.5px;line-height:1.6;background:var(--paper)}
+.vg .places a{font-size:16px;padding:8px 14px}
+.vg .row{font-size:16.5px}
+.vg .pill{font-size:14px;padding:6px 12px;box-shadow:none}
+.vg .note,.vg .vnote{font-size:16px}
+.vg .drive{font-size:16px}
+.vg .sleep{padding:16px}
+.vg .sleep strong{font-size:17px}
 
 </style>
 </head>
@@ -970,7 +1004,7 @@
           chips += '<span class="pl"><a' + (p[2] ? ' class="star"' : '') + ' href="' + g(q) + '">' + lab + '</a><a class="ph" title="Voir des photos" aria-label="Photos : ' + lab + '" href="https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(q) + '">&#128247;</a></span>';
         }
       });
-      if (pics) h += '<div class="photos">' + pics + '</div>';
+      if (pics) h += '<div class="photos' + (sl[1].some(function(p){ return typeof NAT !== 'undefined' && NAT[p[0]]; }) ? ' natural' : '') + '">' + pics + '</div>';
       if (chips) h += '<div class="places">' + chips + '</div>';
       h += '</div>';
     });
@@ -992,6 +1026,7 @@
     return h + '</article>';
   }
   var NY = 'New York, NY';
+  var NAT = {'Kennedy Space Center':1};
   var PH = {
     'Grand Central Terminal':'img/grandcentral.jpg','Chrysler Building':'img/chrysler.jpg','Bibliothèque publique':'img/bibli.jpg','Bryant Park':'img/bryant.jpg',
     'Empire State Building':'img/empire.jpg','Cinquième Avenue':'img/flatiron.jpg','Cathédrale Saint-Patrick':'img/stpatrick.jpg','Rockefeller Center':'img/rockefeller.jpg',
