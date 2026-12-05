@@ -184,6 +184,8 @@
 .vg #carte .leaflet-container img.leaflet-tile{max-width:none!important;width:256px!important;height:256px!important;aspect-ratio:auto!important}
 .vg #carte .leaflet-container img{max-width:none!important;box-shadow:none;border:0;border-radius:0}
 @media (max-width:640px){.vg #vmap{height:340px}}
+.vg .photos.natural{grid-template-columns:1fr 1fr}
+.vg .photos.natural img.pic{height:auto!important;object-fit:contain!important;aspect-ratio:auto!important}
 /* ===== couche scrapbook : papier, washi, polaroids, Caveat ===== */
 .vg{
   --bg:#fff; --paper:#F8E8E3; --rose:#F3C9C4; --rose-deep:#A8604F; --ink:#4A3B37; --muted:#7C6660;
@@ -634,17 +636,15 @@
       <button class="vbtn" type="button" id="copyAddr">Copier l'adresse</button>
     </div>
 
-    <div class="photos">
+    <div class="photos natural">
       <figure><img class="pic" loading="lazy" src="img/kimpton_chambre.jpg" alt="Kimpton Theta, Chambre avec deux lits Queen"></figure>
       <figure><img class="pic" loading="lazy" src="img/kimpton_chambre2.jpg" alt="Kimpton Theta, Coin salon et chambre"></figure>
       <figure><img class="pic" loading="lazy" src="img/kimpton_hall.jpg" alt="Kimpton Theta, Hall d'accueil"></figure>
       <figure><img class="pic" loading="lazy" src="img/kimpton_salon.jpg" alt="Kimpton Theta, Salon aux fauteuils vert et orange"></figure>
-      <figure><img class="pic" loading="lazy" src="img/kimpton_salle.jpg" alt="Kimpton Theta, Espace commun et grande table"></figure>
-      <figure><img class="pic" loading="lazy" src="img/kimpton_table.jpg" alt="Kimpton Theta, Salle commune lumineuse"></figure>
     </div>
 
     <figure class="map gmap">
-      <iframe title="Carte du Kimpton Theta" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Kimpton+Hotel+Theta+New+York+Times+Square%2C+790+8th+Avenue%2C+New+York%2C+NY+10019&z=15&output=embed"></iframe>
+      <iframe title="Carte du Kimpton Theta" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=790+8th+Avenue%2C+New+York%2C+NY+10019&z=16&output=embed"></iframe>
       <figcaption>Le repère rouge, c'est notre hôtel, sur la 8e Avenue, à deux rues de Times Square.</figcaption>
     </figure>
 
