@@ -197,7 +197,13 @@
 @media (max-width:640px){.vg #vmap{height:340px}}
 .vg .photos.natural{grid-template-columns:1fr 1fr}
 .vg .photos.natural img.pic{height:auto!important;object-fit:contain!important;aspect-ratio:auto!important}
-.vg .photos.natural.wide .pic-card:last-child:nth-child(odd){grid-column:1/-1}
+.vg .photos.natural.wide .pic-card:last-child:nth-child(odd){grid-column:auto}
+.vg .photos.natural{display:block!important;column-count:2;column-gap:14px}
+.vg .photos.natural .pic-card,.vg .photos.natural>figure{display:block;break-inside:avoid;margin:0 0 14px}
+.vg .photos.natural figure{display:table;max-width:100%;margin:0 auto!important}
+.vg .photos.natural img.pic{width:auto!important;max-width:100%!important;height:auto!important}
+.vg .photos.natural figcaption{display:table-caption;caption-side:bottom}
+.vg .photos figcaption:empty{display:none!important}
 /* ===== couche scrapbook : papier, washi, polaroids, Caveat ===== */
 .vg{
   --bg:#fff; --paper:#F8E8E3; --rose:#F3C9C4; --rose-deep:#A8604F; --ink:#4A3B37; --muted:#7C6660;
@@ -389,6 +395,15 @@
 .vg .drive{font-size:16px}
 .vg .sleep{padding:16px}
 .vg .sleep strong{font-size:17px}
+
+/* Photos : colonnes serrées, tailles d'origine pour les petites */
+.vg .photos.natural{display:block!important;column-count:2;column-gap:14px}
+.vg .photos.natural .pic-card,.vg .photos.natural>figure{display:block;break-inside:avoid;margin:0 0 14px}
+.vg .photos.natural figure{display:table;max-width:100%;margin:0 auto!important}
+.vg .photos.natural img.pic{width:auto!important;max-width:100%!important;height:auto!important}
+.vg .photos.natural figcaption{display:table-caption;caption-side:bottom}
+
+.vg .photos figcaption:empty{display:none!important}
 
 </style>
 </head>
@@ -998,7 +1013,7 @@
         var lab = p[0], q = (p[1] || p[0]) + ', ' + o.city;
         if (typeof PH !== 'undefined' && PH[lab]) {
           [].concat(PH[lab]).forEach(function(src, k){
-            pics += '<a class="pic-card" href="' + g(q) + '" aria-label="' + lab + ', ouvrir dans Google Maps"><figure><img class="pic" loading="lazy" src="' + src + '" alt="' + lab + '"><figcaption>' + (k === 0 ? lab : '&nbsp;') + '</figcaption></figure></a>';
+            pics += '<a class="pic-card" href="' + g(q) + '" aria-label="' + lab + ', ouvrir dans Google Maps"><figure><img class="pic" loading="lazy" src="' + src + '" alt="' + lab + '"><figcaption>' + (k === 0 ? lab : '') + '</figcaption></figure></a>';
           });
         } else {
           chips += '<span class="pl"><a' + (p[2] ? ' class="star"' : '') + ' href="' + g(q) + '">' + lab + '</a><a class="ph" title="Voir des photos" aria-label="Photos : ' + lab + '" href="https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(q) + '">&#128247;</a></span>';
