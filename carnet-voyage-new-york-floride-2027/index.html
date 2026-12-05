@@ -967,7 +967,7 @@
     });
     if (o.note) h += '<p class="vnote">' + o.note + '</p>';
     if (o.sleep) {
-      h += '<div class="sleep"><div class="sleep-top"><strong>' + o.sleep[0] + '</strong><span class="pill todo">' + (o.sleep[2] || 'À réserver') + '</span></div>' + (o.sleep[6] ? '<img class="same" src="' + o.sleep[6] + '" alt="Photo de l hôtel">' : '') + '<div class="go">'
+      h += '<div class="sleep"><div class="sleep-top"><strong>' + o.sleep[0] + '</strong><span class="pill ' + (/^Réservé/.test(o.sleep[2] || '') ? 'ok' : 'todo') + '">' + (o.sleep[2] || 'À réserver') + '</span></div>' + (o.sleep[6] ? '<img class="same" src="' + o.sleep[6] + '" alt="Photo de l hôtel">' : '') + '<div class="go">'
         + '<a class="vbtn main" href="' + w(o.sleep[1]) + '">Waze</a><a class="vbtn" href="' + g(o.sleep[1]) + '">Google Maps</a></div>';
       if (o.sleep[3]) {
         h += '<span class="hot-label">' + (o.sleep[2] === 'À réserver' ? 'Hôtels proposés' : 'Hôtel choisi') + '</span>';
