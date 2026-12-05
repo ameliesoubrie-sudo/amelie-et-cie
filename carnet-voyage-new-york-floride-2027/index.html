@@ -31,7 +31,8 @@
 .vg .count{display:flex;align-items:baseline;gap:12px;border-top:1px solid var(--line);padding-top:18px}
 .vg .count b{font-family:var(--display);font-weight:400;font-size:54px;line-height:1;color:var(--night)}
 .vg .count span{color:var(--muted);font-size:15px}
-.vg nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.vg nav{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:4px}
+.vg .menu-label{margin:18px 0 8px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
 .vg nav a{flex:0 0 auto;text-decoration:none;color:var(--night);border:1px solid var(--night);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600}
 .vg .alert{border-left:3px solid var(--camel);background:#fbf6ef;padding:16px 18px;border-radius:0 12px 12px 0;display:flex;flex-direction:column;gap:6px}
 .vg .alert strong{font-weight:700}
@@ -405,6 +406,10 @@
 
 .vg .photos figcaption:empty{display:none!important}
 
+/* menu clair */
+.vg .v-nav{flex-wrap:wrap!important;overflow:visible!important}
+.vg .menu-label{margin:18px 0 6px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);opacity:.75}
+
 </style>
 </head>
 <body data-page="carnet-voyage" data-vue="carnet-voyage">
@@ -432,10 +437,10 @@
   <h1>New York, <em>puis la Floride</em></h1>
   <div class="vmeta">
     <span class="chip">Du 14 au 28 juillet 2027</span>
-    <span class="chip">4 voyageurs</span>
     <span class="chip">13 nuits sur place</span>
   </div>
   <div class="count"><b class="num" id="days">229</b><span id="daysLabel">jours avant le décollage d'Orly</span></div>
+  <p class="menu-label">Menu : touche une rubrique pour y aller directement</p>
   <nav class="v-nav" aria-label="Aller à">
     <a href="#carte">Carte</a>
     <a href="#aller">Vol aller</a>
