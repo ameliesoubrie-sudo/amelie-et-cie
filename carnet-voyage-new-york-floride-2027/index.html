@@ -197,7 +197,7 @@
 @media (max-width:640px){.vg #vmap{height:340px}}
 .vg .photos.natural{grid-template-columns:1fr 1fr}
 .vg .photos.natural img.pic{height:auto!important;object-fit:contain!important;aspect-ratio:auto!important}
-.vg .photos.natural .pic-card:last-child:nth-child(odd){grid-column:1/-1}
+.vg .photos.natural.wide .pic-card:last-child:nth-child(odd){grid-column:1/-1}
 /* ===== couche scrapbook : papier, washi, polaroids, Caveat ===== */
 .vg{
   --bg:#fff; --paper:#F8E8E3; --rose:#F3C9C4; --rose-deep:#A8604F; --ink:#4A3B37; --muted:#7C6660;
@@ -368,7 +368,7 @@
 
 .vg .photos.natural img.pic{height:auto!important;object-fit:contain!important;aspect-ratio:auto!important}
 .vg .photos.natural{grid-template-columns:1fr 1fr!important}
-.vg .photos.natural .pic-card:last-child:nth-child(odd){grid-column:1/-1}
+.vg .photos.natural.wide .pic-card:last-child:nth-child(odd){grid-column:1/-1}
 
 /* Lisibilité : dates et horaires plus grands, moins de rotations */
 .vg .day,.vg .lieu,.vg .poste,.vg .ticket,.vg .map,.vg .gmap,.vg .vnote,.vg .alert,.vg .seat,.vg .pill,.vg .chip,.vg .vbtn,.vg .places a,.vg .photos figure,.vg .v-nav a,.vg .hot img,.vg .vhotel>img,.vg .lieu>img,.vg .sleep img.same,.vg .step,.vg .kicker,.vg .day-head small{transform:none!important}
@@ -1004,7 +1004,7 @@
           chips += '<span class="pl"><a' + (p[2] ? ' class="star"' : '') + ' href="' + g(q) + '">' + lab + '</a><a class="ph" title="Voir des photos" aria-label="Photos : ' + lab + '" href="https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(q) + '">&#128247;</a></span>';
         }
       });
-      if (pics) h += '<div class="photos' + (sl[1].some(function(p){ return typeof NAT !== 'undefined' && NAT[p[0]]; }) ? ' natural' : '') + '">' + pics + '</div>';
+      if (pics) h += '<div class="photos natural' + (sl[1].some(function(p){ return typeof NAT !== 'undefined' && NAT[p[0]]; }) ? ' wide' : '') + '">' + pics + '</div>';
       if (chips) h += '<div class="places">' + chips + '</div>';
       h += '</div>';
     });
@@ -1026,7 +1026,7 @@
     return h + '</article>';
   }
   var NY = 'New York, NY';
-  var NAT = {'Kennedy Space Center':1,'Old Town':1,'Plage de Fort Zachary Taylor':1,'Dernier coucher de soleil':1,'Coucher de soleil à Mallory Square':1};
+  var NAT = {'Kennedy Space Center':1,'Old Town':1,'Seven Mile Bridge':1,'Plage de Fort Zachary Taylor':1,'Dernier coucher de soleil':1,'Coucher de soleil à Mallory Square':1};
   var PH = {
     'Grand Central Terminal':'img/grandcentral.jpg','Chrysler Building':'img/chrysler.jpg','Bibliothèque publique':'img/bibli.jpg','Bryant Park':'img/bryant.jpg',
     'Empire State Building':'img/empire.jpg','Cinquième Avenue':'img/flatiron.jpg','Cathédrale Saint-Patrick':'img/stpatrick.jpg','Rockefeller Center':'img/rockefeller.jpg',
